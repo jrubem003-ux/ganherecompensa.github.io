@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Ganhe Pontos</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #020617;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: #0f172a;
+            padding: 25px;
+            width: 340px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0,0,0,.6);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .points-area {
+            background: #020617;
+            border: 2px solid #22c55e;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .points-label {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .points-value {
+            font-size: 26px;
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        button {
+            background: #2563eb;
+            border: none;
+            color: white;
+            padding: 12px;
+            width: 100%;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:disabled {
+            background: #334155;
+            cursor: not-allowed;
+        }
+
+        .timer {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #facc15;
+        }
+
+        .ad-slot {
+            margin-top: 20px;
+            padding: 15px;
+            border: 2px dashed #334155;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .note {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🎯 Recompensas</h1>
+
+    <!-- ÁREA DE PONTOS -->
+    <div class="points-area">
+        <div class="points-label">SEUS PONTOS</div>
+        <div class="points-value" id="points">0</div>
+    </div>
+
+    <!-- BOTÃO -->
+    <button id="adBtn" onclick="verAnuncio()">▶ Ver anúncio</button>
+
+    <!-- TIMER -->
+    <div class="timer" id="timer"></div>
+
+    <!-- ÁREA DE ANÚNCIOS -->
+    <div class="ad-slot">
+        📢 Espaço reservado para anúncios<br>
+        <!-- COLE AQUI A REDE DE ANÚNCIOS -->
+    </div>
+
+    <div class="note">
+        Os pontos só ficam disponíveis após o tempo obrigatório.
+    </div>
+</div>
+
+<script>
+    let pontos = localStorage.getItem("pontos")
+        ? parseInt(localStorage.getItem("pontos"))
+        : 0;
+
+    document.getElementById("points").innerText = pontos;
+
+    let tempo = 30;
+    let intervalo;
+
+    function verAnuncio() {
+        const btn = document.getElementById("adBtn");
+        const timerEl = document.getElementById("timer");
+
+        btn.disabled = true;
+        tempo = 30;
+        timerEl.innerText = "Aguarde: 30s";
+
+        intervalo = setInterval(() => {
+            tempo--;
+            timerEl.innerText = "Aguarde: " + tempo + "s";
+
+            if (tempo <= 0) {
+                clearInterval(intervalo);
+                timerEl.innerText = "✔ Tempo concluído";
+                btn.disabled = false;
+
+                /*
+                  AQUI você decide o que fazer:
+                  - liberar botão de crédito
+                  - chamar backend
+                  - validar anúncio
+                */
+                // creditarPontos(10);
+            }
+        }, 1000);
+    }
+
+    // FUNÇÃO CONTROLADA
+    function creditarPontos(valor) {
+        pontos += valor;
+        localStorage.setItem("pontos", pontos);
+        document.getElementById("points").innerText = pontos;
+    }
+</script>
+
+</body>
+</html>
